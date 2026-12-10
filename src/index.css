@@ -1,0 +1,18 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--bg:#0b1020;--card:rgba(255,255,255,.04);--ink:#eef2ff;--muted:#9aa4c4;--line:rgba(255,255,255,.1);--a:#22d3ee;--b:#8b5cf6}
+[data-theme=light]{--bg:#f6f7fb;--card:rgba(255,255,255,.8);--ink:#0f172a;--muted:#55607a;--line:rgba(15,23,42,.12);--a:#0891b2;--b:#6d28d9}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;overflow-x:hidden}
+@media (hover:hover) and (pointer:fine){body.cur,body.cur *{cursor:none}}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@layer components{
+ .sec{@apply mx-auto max-w-6xl px-5 py-20 md:py-28}
+ .glass{@apply rounded-2xl border border-line bg-card backdrop-blur-md}
+ .btn{@apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition hover:-translate-y-0.5}
+ .btn-p{@apply btn text-white;background:linear-gradient(120deg,var(--b),#2563eb 55%,var(--a))}
+ .btn-g{@apply btn border border-line bg-card text-ink hover:border-cyan}
+ .tag{@apply rounded-full border border-line px-2.5 py-0.5 text-xs text-muted}
+ .grad{background:linear-gradient(120deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+ .field{@apply w-full rounded-xl border border-line bg-card px-4 py-3 text-sm text-ink outline-none transition focus:border-cyan}
+}
